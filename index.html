@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справочник организаций</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Справочник организаций</h1>
+        </header>
+        
+        <main class="main">
+            <div class="controls">
+                <input type="text" id="searchInput" placeholder="Найти по ФИО...">
+                <button id="addButton" class="btn btn-primary">Добавить</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="organizationsTable" class="organizations-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="name">Название организации</th>
+                            <th data-sort="director">ФИО директора</th>
+                            <th>Номер телефона</th>
+                            <th>Адрес</th>
+                            <th class="actions-column"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            
+            <div class="pagination">
+                <button id="prevPage" class="btn btn-secondary">Назад</button>
+                <span id="pageInfo" class="page-info">Страница 1 из 1</span>
+                <button id="nextPage" class="btn btn-secondary">Вперед</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальное окно добавления/редактирования -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Добавить организацию</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="organizationForm" class="modal-body">
+                <div class="form-group">
+                    <label for="name">Название организации:</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="director">ФИО директора:</label>
+                    <input type="text" id="director" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Номер телефона:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="address-group">
+                    <h3>Адрес:</h3>
+                    <div class="form-group">
+                        <label for="city">Город:</label>
+                        <input type="text" id="city" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="street">Улица:</label>
+                        <input type="text" id="street" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="house">Дом:</label>
+                        <input type="text" id="house" required>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button id="cancelButton" class="btn btn-secondary">Отмена</button>
+                <button id="submitButton" class="btn btn-primary" disabled>OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dist/script.js"></script>
+</body>
+</html>
